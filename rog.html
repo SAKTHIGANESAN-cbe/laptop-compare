@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASUS ROG Zephyrus M16 — Configuration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#d23669;--muted:#6b7280;--bg:#0f1724;--card:#0b1220}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;margin:0;padding:28px;background:linear-gradient(180deg,#020617,#071227);color:#e6eef8}
+    .container{max-width:980px;margin:0 auto;background:linear-gradient(180deg,rgba(11,18,32,0.95),rgba(8,12,20,0.95));padding:26px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03);position:relative}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff6b6b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(210,54,105,0.15)}
+    header h1{margin:0;font-size:20px;letter-spacing:0.2px}
+    /* compare UI */
+    .compare-box{display:flex;gap:8px;align-items:center}
+    .compare-box input{width:220px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.03);color:inherit}
+    .compare-box button{background:var(--accent);color:#fff;padding:8px 10px;border-radius:8px;border:0;cursor:pointer}
+    .compare-panel{position:absolute;right:26px;top:86px;width:420px;z-index:40}
+    .compare-row{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .compare-row:last-child{border-bottom:0}
+    .compare-key{width:120px;color:var(--muted);font-weight:600}
+    .compare-a,.compare-b{flex:1}
+    .compare-equal{color:#7cd39d;font-weight:600}
+    .compare-diff{color:#ffb4a2;font-weight:600}
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:18px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+    .card{background:transparent;padding:14px;border-radius:10px}
+    .card > h2,.card > h3{margin:0 0 10px 0}
+    .card-inner{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+    dt{color:var(--muted);font-weight:600}
+    dd{margin:0;color:#e6eef8}
+    .images{display:flex;flex-direction:column;gap:12px}
+    .image-placeholder{height:180px;border:2px dashed rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.015),rgba(255,255,255,0.01));color:var(--muted);text-align:center;padding:12px;transition:transform .18s,box-shadow .18s}
+    .image-placeholder img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+    .image-placeholder:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(210,54,105,0.06)}
+    .image-placeholder.dragover{border-color:var(--accent);box-shadow:0 12px 40px rgba(210,54,105,0.12)}
+    .controls{display:flex;gap:8px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    .badge{background:linear-gradient(90deg,var(--accent),#ff6b6b);color:#fff;padding:6px 10px;border-radius:999px;font-size:12px}
+    footer{margin-top:18px;font-size:13px;color:var(--muted)}
+    input[type=file]{display:block}
+    input[type=text]{padding:8px;border:1px solid rgba(255,255,255,0.04);border-radius:8px;width:100%;background:transparent;color:inherit}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">ROG</div>
+      <div style="flex:1">
+        <h1>ASUS ROG Zephyrus M16 — Configuration</h1>
+        <div class="small">Reference page for the ASUS ROG Zephyrus M16 high-performance gaming laptop.</div>
+      </div>
+      <div class="badge">Model family: ROG Zephyrus</div>
+      <div class="compare-box" style="margin-left:8px">
+        <input id="compareInput" list="knownLaps" placeholder="Compare with..." />
+        <datalist id="knownLaps">
+          <option>ASUS ROG Zephyrus M16</option>
+          <option>Razer Blade 16</option>
+          <option>Lenovo Legion Pro 7i</option>
+          <option>Dell Alienware x16</option>
+          <option>MSI Raider</option>
+          <option>HP Omen 16</option>
+        </datalist>
+        <button id="compareBtn">Compare</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="card">
+          <h2 style="margin-top:0">Overview</h2>
+          <p class="small">The ROG Zephyrus M16 is ASUS's high-performance 16-inch laptop focusing on a balance of power, thermals, and a color-accurate high-refresh display. Use this page to document your unit and compare it with other top laptops.</p>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h2 style="margin:0 0 10px 0">Specifications</h2>
+          <dl>
+            <dt>Processor (CPU)</dt>
+            <dd>AMD Ryzen 9 7945HS (or similar high-end Ryzen options)</dd>
+
+            <dt>Graphics (GPU)</dt>
+            <dd>NVIDIA GeForce RTX 4080 / RTX 4090 (depending on SKU)</dd>
+
+            <dt>Memory</dt>
+            <dd>16GB / 32GB DDR5 (configured up to 64GB on some models)</dd>
+
+            <dt>Storage</dt>
+            <dd>1TB / 2TB NVMe SSD (M.2)</dd>
+
+            <dt>Display</dt>
+            <dd>16" 1600p (WQXGA) 240Hz, color-accurate IPS-type panel</dd>
+
+            <dt>Battery</dt>
+            <dd>90Wh typical (varies by SKU)</dd>
+
+            <dt>Ports</dt>
+            <dd>Thunderbolt/USB-C, USB-A, HDMI 2.1, 3.5mm audio</dd>
+
+            <dt>Wireless</dt>
+            <dd>Wi‑Fi 6E, Bluetooth 5.x</dd>
+
+            <dt>OS</dt>
+            <dd>Windows 11 Home / Pro</dd>
+          </dl>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h2 style="margin:0 0 10px 0">Upgrade & Tips</h2>
+          <ul style="margin:0 0 0 18px">
+            <li>Check the service manual before opening — many M16 models allow SSD and RAM upgrades.</li>
+            <li>Use the ROG Armory Crate or BIOS updates to tune performance and fan curves.</li>
+            <li>For content creation, prefer the color-accurate display option; for gaming, choose higher refresh rates.</li>
+            <li>Consider 32GB RAM and an NVMe SSD for demanding workloads.</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside>
+      </aside>
+    </div>
+
+    <footer>
+    </footer>
+
+    <!-- comparison panel (hidden until in use) -->
+    <div id="comparePanel" class="compare-panel card" style="display:none">
+      <div class="card-inner">
+        <h3 style="margin:0 0 8px 0">Comparison</h3>
+        <div id="compareContent" class="small">Enter a laptop name and click Compare.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- comparison feature ---
+    const compareInput = document.getElementById('compareInput');
+    const compareBtn = document.getElementById('compareBtn');
+    const comparePanel = document.getElementById('comparePanel');
+    const compareContent = document.getElementById('compareContent');
+
+  // current page spec (canonicalized keys)
+  const currentSpec = {
+    cpu: 'AMD Ryzen 9 7945HS',
+    gpu: 'NVIDIA GeForce RTX 4080 / 4090',
+    memory: '16GB / 32GB DDR5',
+    storage: '1TB / 2TB NVMe SSD',
+    display: '16" 1600p 240Hz',
+    battery: '90Wh typical',
+    ports: 'Thunderbolt/USB-C, USB-A, HDMI 2.1, 3.5mm',
+    wireless: 'Wi‑Fi 6E, Bluetooth 5.x',
+    os: 'Windows 11'
+  };
+
+  // comparison database (top laptops)
+  const specsDB = {
+    'asus rog zephyrus m16': {
+      name: 'ASUS ROG Zephyrus M16',
+      cpu: 'AMD Ryzen 9 7945HS',
+      gpu: 'NVIDIA GeForce RTX 4080',
+      memory: '32GB DDR5',
+      storage: '1TB NVMe SSD',
+      display: '16" 1600p 240Hz',
+      battery: '90Wh',
+      ports: 'Thunderbolt/USB-C, USB-A, HDMI 2.1, 3.5mm',
+      wireless: 'Wi‑Fi 6E, Bluetooth 5.3',
+      os: 'Windows 11'
+    },
+    'razer blade 16': {
+      name: 'Razer Blade 16',
+      cpu: 'Intel Core i9-13950HX',
+      gpu: 'NVIDIA GeForce RTX 4090',
+      memory: '32GB DDR5',
+      storage: '2TB NVMe SSD',
+      display: '16" 2400p 240Hz',
+      battery: '80Wh',
+      ports: 'Thunderbolt 4, USB-A, HDMI 2.1, SD',
+      wireless: 'Wi‑Fi 6E, Bluetooth 5.3',
+      os: 'Windows 11'
+    },
+    'lenovo legion pro 7i': {
+      name: 'Lenovo Legion Pro 7i',
+      cpu: 'Intel Core i9-13980HX',
+      gpu: 'NVIDIA GeForce RTX 4080',
+      memory: '32GB DDR5',
+      storage: '2TB NVMe SSD',
+      display: '16" 2560x1600 240Hz',
+      battery: '80Wh',
+      ports: 'USB-C, USB-A, HDMI 2.1, Ethernet',
+      wireless: 'Wi‑Fi 6E, Bluetooth 5.3',
+      os: 'Windows 11'
+    },
+    'dell alienware x16': {
+      name: 'Dell Alienware x16',
+      cpu: 'Intel Core i9-13900HX',
+      gpu: 'NVIDIA GeForce RTX 4080',
+      memory: '32GB DDR5',
+      storage: '1TB NVMe SSD',
+      display: '16" 2560x1600 240Hz',
+      battery: '88Wh',
+      ports: 'USB-C, USB-A, HDMI 2.1, Ethernet',
+      wireless: 'Wi‑Fi 6E, Bluetooth 5.3',
+      os: 'Windows 11'
+    },
+    'msi raider': {
+      name: 'MSI Raider',
+      cpu: 'Intel Core i9-13980HX',
+      gpu: 'NVIDIA GeForce RTX 4090',
+      memory: '32GB DDR5',
+      storage: '2TB NVMe SSD',
+      display: '16" 2560x1600 240Hz',
+      battery: '99Wh',
+      ports: 'USB-C, USB-A, HDMI 2.1, Ethernet',
+      wireless: 'Wi‑Fi 6E, Bluetooth 5.3',
+      os: 'Windows 11'
+    },
+    'hp omen 16': {
+      name: 'HP Omen 16',
+      cpu: 'AMD Ryzen 7 7840HS',
+      gpu: 'NVIDIA GeForce RTX 4070',
+      memory: '16GB DDR5',
+      storage: '1TB NVMe SSD',
+      display: '16.1" 1440p 240Hz',
+      battery: '70Wh',
+      ports: 'USB-C, USB-A, HDMI 2.1, Ethernet, 3.5mm',
+      wireless: 'Wi‑Fi 6E, Bluetooth 5.3',
+      os: 'Windows 11'
+    }
+  };
+
+  function findSpec(name){
+    if(!name) return null;
+    const key = name.trim().toLowerCase();
+    if(specsDB[key]) return specsDB[key];
+    const foundKey = Object.keys(specsDB).find(k=>k.includes(key) || key.includes(k));
+    return foundKey ? specsDB[foundKey] : null;
+  }
+
+  function compareSpecs(a,b){
+    const keys = Object.keys(a);
+    return keys.map(k=>({ key:k, a: a[k]||'(n/a)', b: b[k]||'(n/a)', equal: String(a[k]||'').toLowerCase().includes(String(b[k]||'').toLowerCase()) || String(b[k]||'').toLowerCase().includes(String(a[k]||'').toLowerCase()) }));
+  }
+
+  function renderCompare(name){
+    if(!name) return;
+    const target = findSpec(name);
+    if(!target){
+      compareContent.innerHTML = `<div class="small">No match found for '<strong>${name}</strong>'. Try: ${Object.keys(specsDB).map(k=>`<em>${specsDB[k].name||k}</em>`).join(', ')}</div>`;
+      comparePanel.style.display = 'block';
+      return;
+    }
+    const rows = compareSpecs(currentSpec, target);
+    const html = `<div style="margin-bottom:8px;font-weight:600">Comparing with: ${target.name || name}</div>` + rows.map(r=>`
+      <div class="compare-row">
+        <div class="compare-key">${r.key}</div>
+        <div class="compare-a ${r.equal? 'compare-equal':''}">${r.a}</div>
+        <div class="compare-b ${r.equal? 'compare-equal':'compare-diff'}">${r.b}</div>
+      </div>
+    `).join('');
+    compareContent.innerHTML = html;
+    comparePanel.style.display = 'block';
+  }
+
+  compareBtn.addEventListener('click', ()=> renderCompare(compareInput.value || ''));
+  compareInput.addEventListener('keydown', e=>{ if(e.key === 'Enter') renderCompare(compareInput.value || '') });
+
+  </script>
+</body>
+</html>
